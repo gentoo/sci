@@ -5,7 +5,7 @@ EAPI=8
 
 inherit autotools fortran-2
 
-DESCRIPTION="Integrand Reduction via Laurent Expansion for one-loop integrals."
+DESCRIPTION="Integrand Reduction via Laurent Expansion for one-loop integrals"
 HOMEPAGE="
 	https://github.com/peraro/ninja
 	https://ninja.hepforge.org/
@@ -20,7 +20,7 @@ KEYWORDS="~amd64"
 IUSE="static-libs gosam" # quad
 
 RDEPEND="
-	sci-physics/oneloop
+	sci-physics/oneloop[static-libs?]
 	sci-physics/looptools
 "
 DEPEND="${RDEPEND}"
