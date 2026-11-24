@@ -11,6 +11,7 @@ DESCRIPTION="Library of one-loop scalar functions"
 HOMEPAGE="
 	https://helac-phegas.web.cern.ch/OneLOop.html
 	https://bitbucket.org/hameren/oneloop
+	https://codeberg.org/hameren/OneLOop
 "
 SRC_URI="https://bitbucket.org/hameren/oneloop/get/v${PV}.tar.bz2 -> ${P}.tar.bz2"
 S="${WORKDIR}/hameren-oneloop-3762b8bad6ad"
@@ -18,7 +19,7 @@ S="${WORKDIR}/hameren-oneloop-3762b8bad6ad"
 LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+dpkind qpkind +qpkind16 dpkind16 qdcpp ddcpp mpfun90 arprec tlevel cppintf"
+IUSE="+dpkind qpkind +qpkind16 dpkind16 qdcpp ddcpp mpfun90 arprec tlevel cppintf static-libs"
 REQUIRED_USE="
 	?? ( dpkind dpkind16 ddcpp )
 	?? ( qpkind qpkind16 qdcpp )
@@ -110,11 +111,19 @@ src_compile() {
 		$(usex arprec -larprec "") \
 		$(usex mpfun90 -lmpfun90 "") \
 		-shared -o libavh_olo.so *.o || die
+	if use static-libs; then
+		$(tc-getAR) rcs libavh_olo.a *.o || die
+	fi
 }
 
 src_install() {
-	#dolib.a libavh_olo.a
 	dolib.so libavh_olo.so
-	doheader *.mod
 	dosym libavh_olo.so /usr/$(get_libdir)/liboneloop.so
+
+	if use static-libs; then
+		dolib.a libavh_olo.a
+		dosym libavh_olo.a /usr/$(get_libdir)/liboneloop.a
+	fi
+
+	doheader *.mod
 }
