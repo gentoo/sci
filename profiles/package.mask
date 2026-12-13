@@ -41,8 +41,7 @@ dev-python/bokeh
 
 # Alexander Puck Neuwirth <apn-pucky@gentoo.org> (2026-06-15)
 # Compilation of DPC++ fails
-sys-devel/DPC++
-sys-devel/oneDPL
+>=sys-devel/DPC++-2021.12
 sci-libs/oneMKL
 dev-libs/oneCCL
 
