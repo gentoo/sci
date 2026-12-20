@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit distutils-r1
 
 MY_P=spur.py-${PV}
@@ -28,9 +28,10 @@ RDEPEND="
 	dev-python/paramiko[${PYTHON_USEDEP}]
 "
 
-distutils_enable_tests pytest
-
 EPYTEST_IGNORE=(
 	# TODO: set up a local SSH server?
 	tests/ssh_tests.py
 )
+EPYTEST_PLUGINS=()
+
+distutils_enable_tests pytest
