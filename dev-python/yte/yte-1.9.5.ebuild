@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -21,5 +21,11 @@ RDEPEND="
 	dev-python/dpath[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 "
+BDEPEND="
+	test? (
+		dev-python/numpy[${PYTHON_USEDEP}]
+	)
+"
 
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
