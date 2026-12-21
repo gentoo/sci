@@ -11,7 +11,7 @@ export CRC32C_PURE_PYTHON=0
 inherit distutils-r1 pypi
 
 DESCRIPTION="A python wrapper of the C library crc32c"
-HOMEPAGE="https://github.com/googleapis/python-crc32c"
+HOMEPAGE="https://github.com/googleapis/google-cloud-python/tree/main/packages/google-crc32c"
 
 LICENSE="Apache-2.0"
 SLOT="0"
