@@ -6,6 +6,7 @@
 		<name>Gentoo Astronomy Project</name>
 	</maintainer>
 	<upstream>
+		<remote-id type="github">scientific-python/pytest-doctestplus</remote-id>
 		<remote-id type="pypi">pytest-doctestplus</remote-id>
 	</upstream>
 </pkgmetadata>
