@@ -34,4 +34,13 @@ src_install() {
 		"${ED}"/usr/share/applications/snapgene.desktop || die
 	sed -i -e 's#application/x-dna;application/x-dna;##' \
 		"${ED}"/usr/share/applications/snapgene.desktop || die
+
+	# Fix invalid <weight> child elements by moving them into <glob> attributes
+	# so generic extensions (e.g. *.txt, *.xml, *.rtf) do not override defaults
+	# (and also fix glib:contenttype test failure)
+	sed -i \
+		-e '/<weight>100<\/weight>/,/<\/mime-type>/{/<glob /s|/>| weight="100"/>|;}' \
+		-e '/<weight>40<\/weight>/,/<\/mime-type>/{/<glob /s|/>| weight="40"/>|;}' \
+		-e '/<weight>/d' \
+		"${ED}"/usr/share/mime/packages/application-x-snapgene.xml || die
 }
