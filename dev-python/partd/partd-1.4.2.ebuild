@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit distutils-r1 pypi
 
 DESCRIPTION="Appendable key-value storage"
@@ -36,5 +36,6 @@ EPYTEST_DESELECT=(
 	partd/tests/test_pandas.py::test_PandasColumns
 	partd/tests/test_pandas.py::test_column_selection
 )
+EPYTEST_PLUGINS=()
 
 distutils_enable_tests pytest

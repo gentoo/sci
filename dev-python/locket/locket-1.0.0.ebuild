@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit distutils-r1
 
 MY_P=locket.py-${PV}
@@ -28,4 +28,5 @@ BDEPEND="
 	test? ( dev-python/spur[${PYTHON_USEDEP}] )
 "
 
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
